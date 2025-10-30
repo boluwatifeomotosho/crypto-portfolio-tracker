@@ -1,4 +1,4 @@
-const BASE_URL = "https://api.coingecko.com/api/v3";
+const BASE_URL = "/api"; // Use the proxy
 
 export const fetchCoinMarkets = async (vs_currency = "usd", per_page = 100) => {
   try {

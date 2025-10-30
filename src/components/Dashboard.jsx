@@ -11,7 +11,8 @@ import {
 } from "../utils/formatters";
 
 const Dashboard = () => {
-  const { marketData, coinList, loading, error } = useCryptoData();
+  const { marketData, coinList, loading, error, refetchCoinList } =
+    useCryptoData();
   const {
     portfolioData,
     totalValue,
@@ -296,7 +297,16 @@ const Dashboard = () => {
         onAdd={addHolding}
         coinList={coinList}
         marketData={marketData}
+        refetchCoinList={refetchCoinList}
       />
+
+      {/* Footer */}
+      <footer className="text-center py-6 text-sm text-gray-500 dark:text-gray-400">
+        <p>
+          &copy; {new Date().getFullYear()} Boluwatife Omotosho. All Rights
+          Reserved.
+        </p>
+      </footer>
     </div>
   );
 };

@@ -20,12 +20,25 @@ export const useCryptoData = () => {
 
   const fetchCoins = useCallback(async () => {
     try {
-      const data = await fetchCoinList();
-      setCoinList(data);
+      const cachedCoinList = localStorage.getItem("coinList");
+      if (cachedCoinList) {
+        setCoinList(JSON.parse(cachedCoinList));
+      } else {
+        const data = await fetchCoinList();
+        localStorage.setItem("coinList", JSON.stringify(data));
+        setCoinList(data);
+      }
     } catch (err) {
       console.error("Error fetching coin list:", err);
+      setError("Failed to fetch the list of available coins.");
     }
   }, []);
+
+  const refetchCoinList = useCallback(async () => {
+    console.log("Force refetching coin list...");
+    localStorage.removeItem("coinList");
+    await fetchCoins();
+  }, [fetchCoins]);
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -48,5 +61,6 @@ export const useCryptoData = () => {
     loading,
     error,
     refetch: fetchMarketData,
+    refetchCoinList,
   };
 };
